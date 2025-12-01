@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+		<meta charset="utf-8">
+		<meta http-equiv="X-UA-Compatible" content="IE=edge">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Gestor de presupuesto</title>
+		<link rel="stylesheet" href="css/styles.css">
+    </head>
+    <body>
+	
+        <div style="margin-bottom: 20px; padding: 10px; border-bottom: 1px solid #ccc;">
+            <h3>Seleccionar usuario</h3>
+            <form id="user-form">
+                <label for="username">Usuario:</label>
+                <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    required
+                    placeholder="Ej: usuario1"
+                    style="margin: 0 10px; padding: 5px"
+                />
+                <button type="submit" style="padding: 5px 10px">Cargar Gastos</button>
+            </form>
+            <div id="user-status" style="margin-top: 10px; font-style: italic; color: #666;">
+                Introduce un nombre de usuario (ej: usuario1)
+            </div>
+        </div>
+
+        <template id="gastoPlantilla">
+			<style>
+				.oculto {
+				display: none;
+				}
+				
+			</style>
+
+			<div class="gasto">
+			<div class="gasto-descripcion"></div>
+			<div class="gasto-fecha"></div>
+			<div class="gasto-valor"></div>
+			<div class="gasto-etiquetas"></div>
+			<div>
+				<button class="gasto-editar-formulario" type="button">Editar</button>
+				<button class="gasto-borrar" type="button">Borrar</button>
+			</div>
+
+			<form class="oculto">
+				<div class="form-control">
+					<label for="descripcion">Descripción</label>
+					<input type="text" name="descripcion" id="descripcion">
+				</div>
+
+				<div class="form-control">
+					<label for="valor">Valor</label>
+					<input type="number" name="valor" id="valor" step="0.01">
+				</div>
+
+				<div class="form-control">
+					<label for="fecha">Fecha</label>
+					<input type="date" name="fecha" id="fecha">
+				</div>
+
+				<div class="form-control">
+					<label for="etiquetas">Etiquetas</label>
+					<input type="text" name="etiquetas" id="etiquetas">
+				</div>
+
+				<button id="enviar" type="submit">Enviar</button>
+				<button id="cancelar" class="cancelar" type="button">Cancelar</button>
+			</form>
+
+    	</div>
+		</template>
+
+		
+		<div id="aplicacion">
+			<button id="guardarGastos">Guardar gastos</button>
+			<button id="recuperarGastos">Recuperar gastos</button>
+
+			<div id="total"></div>
+			<div id="formcreacion"></div>
+			<div id="listado"></div>
+		</div>
+
+		<script type="module" src="./js/gestionPresupuestoWebV2.js"></script>
+    </body>
+</html>
